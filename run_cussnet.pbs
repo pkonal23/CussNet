@@ -1,0 +1,21 @@
+#!/bin/bash
+#PBS -N cussnet_train
+#PBS -l select=1:ncpus=4:ngpus=2:mem=48gb:host=gpu02
+#PBS -l walltime=24:00:00
+#PBS -q gpu
+#PBS -j oe
+#PBS -o cussnet_output.log
+
+# Move to submission directory
+cd $PBS_O_WORKDIR
+
+# Activate virtual environment
+source cussnetvenv/bin/activate
+
+# Restrict to GPUs 3 and 4 on gpu02
+export CUDA_VISIBLE_DEVICES=3,4
+
+echo "Running on host: $(hostname)"
+echo "Using GPUs: $CUDA_VISIBLE_DEVICES"
+
+python train_cussnet.py
